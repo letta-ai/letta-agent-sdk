@@ -4,7 +4,7 @@ import { sessionOutputFormat } from "./remote-session-protocol.js";
 import { createStructuredOutputTool, type StructuredOutputParseResult } from "./structured-output.js";
 
 export const STRUCTURED_OUTPUT_TOOL = "StructuredOutput";
-export const STRUCTURED_OUTPUT_PROMPT = "Return the final result by calling StructuredOutput exactly once with the requested fields. Do not write the result as prose.";
+export const STRUCTURED_OUTPUT_PROMPT = "After completing any needed tool work, return the final result by calling StructuredOutput alone with the requested fields. Do not write the result as prose; calling StructuredOutput ends the turn.";
 
 export function appendStructuredOutputInstruction(message: SendMessage): SendMessage {
   return typeof message === "string"

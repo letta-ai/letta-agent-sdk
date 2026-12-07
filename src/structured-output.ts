@@ -35,7 +35,8 @@ export function createStructuredOutputTool(
   return {
     name: "StructuredOutput",
     label: "StructuredOutput",
-    description: "Submit the final schema-validated result.",
+    description:
+      "Submit the final schema-validated result after completing any required tool work. Calling this ends the turn.",
     parameters: format.schema,
     async execute(id, args) {
       const checked = validateStructuredValue(args, format);

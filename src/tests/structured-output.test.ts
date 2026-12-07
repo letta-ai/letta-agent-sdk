@@ -152,6 +152,8 @@ test("late interrupted-run status cannot finish the next session turn", async ()
 });
 
 test("portable instruction is appended to text and multimodal inputs without mutation", () => {
+  expect(STRUCTURED_OUTPUT_PROMPT).toContain("After completing any needed tool work");
+  expect(STRUCTURED_OUTPUT_PROMPT).toContain("calling StructuredOutput ends the turn");
   expect(appendStructuredOutputInstruction("hello")).toBe(`hello\n\n${STRUCTURED_OUTPUT_PROMPT}`);
   const parts = [{ type: "text" as const, text: "describe" }, {
     type: "image" as const, source: { type: "base64" as const,
@@ -209,6 +211,8 @@ test("auto-handled approval stop waits for the structured tool continuation", as
 test("portable tool reports validation errors to the model and accepts a retry", async () => {
   const results: unknown[] = [];
   const tool = createStructuredOutputTool(outputFormat, (result) => results.push(result));
+  expect(tool.description).toContain("after completing any required tool work");
+  expect(tool.description).toContain("ends the turn");
   const bad = await tool.execute("call-1", { bugs: [] });
   expect(bad.isError).toBe(true);
   expect(bad.content[0]?.text).toContain("answer");
