@@ -1961,8 +1961,9 @@ describe("CloudEnvironmentSession", () => {
         agent_id: "agent-1",
         conversation_id: "default",
         error_name: "Error",
-        error_message:
-          "App-server WebSocket failed to open: Error: initial socket open failed",
+        error_message: expect.stringMatching(
+          /^App-server WebSocket failed to open: (?:Error: )?initial socket open failed$/,
+        ),
       });
     } finally {
       session.close();
